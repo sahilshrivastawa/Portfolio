@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, Github } from "lucide-react";
+import { ExternalLink, Github, Code2, Rocket, Zap } from "lucide-react";
 
 import project1 from "@assets/generated_images/project_thumbnail_data_visualization.png";
 import project2 from "@assets/generated_images/project_thumbnail_code_editor.png";
@@ -11,6 +11,8 @@ const projects = [
   {
     title: "Analytics Dashboard Pro",
     description: "A high-performance real-time data visualization platform processing millions of events per second with WebGL.",
+    role: "Lead Frontend Developer",
+    impact: "Reduced data latency by 60% using optimized WebGL buffers.",
     tags: ["React", "WebGL", "TypeScript", "Node.js"],
     image: project1,
     links: { demo: "#", github: "#" }
@@ -18,6 +20,8 @@ const projects = [
   {
     title: "CodeSync Editor",
     description: "Cloud-based collaborative IDE featuring real-time syntax highlighting, multiple cursors, and AI completion.",
+    role: "Full Stack Engineer",
+    impact: "Implemented Operational Transformation for 99.9% sync accuracy.",
     tags: ["Vue.js", "WebSockets", "Go", "Docker"],
     image: project2,
     links: { demo: "#", github: "#" }
@@ -25,6 +29,8 @@ const projects = [
   {
     title: "Nova Mobile App",
     description: "Cross-platform fitness tracking application with social features, gamification, and health device integration.",
+    role: "Mobile App Architect",
+    impact: "Scaled architecture to support 50k+ daily active users.",
     tags: ["React Native", "Firebase", "Redux", "GraphQL"],
     image: project3,
     links: { demo: "#", github: "#" }
@@ -40,20 +46,15 @@ export function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="flex flex-col md:flex-row justify-between items-end mb-16 gap-4"
+          className="text-center mb-16"
         >
-          <div>
-            <h2 className="text-3xl md:text-5xl font-bold font-heading mb-4">Featured <span className="text-gradient">Projects</span></h2>
-            <p className="text-muted-foreground max-w-xl">
-              A selection of projects that showcase my passion for building complex and scalable web applications.
-            </p>
-          </div>
-          <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary/10">
-            View All Projects
-          </Button>
+          <h2 className="text-3xl md:text-5xl font-bold font-heading mb-4">Project <span className="text-gradient">Experience</span></h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            Deep dives into specific technical challenges I've solved and the impact of my contributions.
+          </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid lg:grid-cols-3 gap-8">
           {projects.map((project, index) => (
             <motion.div
               key={index}
@@ -71,6 +72,11 @@ export function Projects() {
                     alt={project.title} 
                     className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
                   />
+                  <div className="absolute top-4 left-4 z-20">
+                    <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[10px] font-bold uppercase tracking-widest text-primary">
+                      {project.role}
+                    </span>
+                  </div>
                 </div>
                 
                 <CardContent className="p-6 flex flex-col flex-grow">
@@ -86,13 +92,22 @@ export function Projects() {
                     </div>
                   </div>
                   
-                  <p className="text-muted-foreground mb-6 line-clamp-3 text-sm flex-grow">
+                  <p className="text-muted-foreground mb-4 text-sm leading-relaxed">
                     {project.description}
                   </p>
+
+                  <div className="bg-white/5 rounded-lg p-3 mb-6 border border-white/5">
+                    <div className="flex items-center gap-2 text-xs font-bold text-primary mb-1 uppercase tracking-tighter">
+                      <Rocket size={12} /> Key Impact
+                    </div>
+                    <p className="text-xs text-muted-foreground italic leading-snug">
+                      "{project.impact}"
+                    </p>
+                  </div>
                   
                   <div className="flex flex-wrap gap-2 mt-auto">
                     {project.tags.map((tag) => (
-                      <span key={tag} className="text-xs px-2 py-1 rounded-md bg-white/5 text-muted-foreground border border-white/5">
+                      <span key={tag} className="text-[10px] px-2 py-0.5 rounded bg-white/5 text-muted-foreground border border-white/5 uppercase font-medium">
                         {tag}
                       </span>
                     ))}
