@@ -28,7 +28,11 @@ const skillCategories = [
 
 export function Skills() {
   return (
-    <section id="skills" className="py-24 relative bg-background/50">
+    <section id="skills" className="py-24 relative bg-background/50 overflow-hidden">
+      {/* Background glow effects */}
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px] -z-10" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-violet-500/10 rounded-full blur-[120px] -z-10" />
+      
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -43,36 +47,44 @@ export function Skills() {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {skillCategories.map((category, index) => (
             <motion.div
               key={category.title}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
             >
-              <Card className="h-full bg-card/50 border-white/5 hover:border-primary/50 transition-all duration-300 group">
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="p-3 rounded-lg bg-white/5 ring-1 ring-white/10 group-hover:ring-primary/50 group-hover:bg-primary/5 transition-all duration-300">
+              <Card className="h-full bg-card/40 backdrop-blur-sm border-white/5 hover:border-primary/50 transition-all duration-500 group relative overflow-hidden shadow-2xl hover:shadow-primary/20 hover:-translate-y-2">
+                {/* Subtle internal gradient glow on hover */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-violet-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                
+                <CardContent className="p-8 relative z-10">
+                  <div className="flex flex-col items-center text-center mb-8">
+                    <div className="p-4 rounded-2xl bg-white/5 ring-1 ring-white/10 group-hover:ring-primary/50 group-hover:bg-primary/10 transition-all duration-500 mb-4 shadow-inner">
                       {category.icon}
                     </div>
-                    <h3 className="font-bold text-lg font-heading group-hover:text-primary transition-colors">{category.title}</h3>
+                    <h3 className="font-bold text-xl font-heading group-hover:text-primary transition-colors tracking-tight">
+                      {category.title}
+                    </h3>
                   </div>
                   
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap justify-center gap-2.5">
                     {category.skills.map((skill) => (
                       <Badge 
                         key={skill} 
                         variant="secondary" 
-                        className="bg-white/5 hover:bg-primary/20 text-muted-foreground hover:text-primary transition-all duration-200 cursor-default border-white/5 hover:border-primary/30"
+                        className="bg-white/5 hover:bg-primary/20 text-muted-foreground hover:text-primary transition-all duration-300 cursor-default border border-white/5 hover:border-primary/40 px-3 py-1 text-xs font-medium"
                       >
                         {skill}
                       </Badge>
                     ))}
                   </div>
                 </CardContent>
+                
+                {/* Bottom accent line */}
+                <div className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-primary/50 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
               </Card>
             </motion.div>
           ))}
