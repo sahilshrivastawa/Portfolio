@@ -37,9 +37,9 @@ export function Skills() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-5xl font-bold font-heading mb-4">Technical <span className="text-gradient">Arsenal</span></h2>
+          <h2 className="text-3xl md:text-5xl font-bold font-heading mb-4">Technical <span className="text-gradient">Skills</span></h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            I constantly explore new technologies to find the best tools for each problem. Here is my current stack.
+            A comprehensive overview of my expertise and the modern technologies I use to build scalable digital solutions.
           </p>
         </motion.div>
 
@@ -52,13 +52,13 @@ export function Skills() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
             >
-              <Card className="h-full bg-card/50 border-white/5 hover:border-primary/50 transition-colors duration-300">
+              <Card className="h-full bg-card/50 border-white/5 hover:border-primary/50 transition-all duration-300 group">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3 mb-6">
-                    <div className="p-3 rounded-lg bg-white/5 ring-1 ring-white/10">
+                    <div className="p-3 rounded-lg bg-white/5 ring-1 ring-white/10 group-hover:ring-primary/50 group-hover:bg-primary/5 transition-all duration-300">
                       {category.icon}
                     </div>
-                    <h3 className="font-bold text-lg font-heading">{category.title}</h3>
+                    <h3 className="font-bold text-lg font-heading group-hover:text-primary transition-colors">{category.title}</h3>
                   </div>
                   
                   <div className="flex flex-wrap gap-2">
@@ -66,7 +66,7 @@ export function Skills() {
                       <Badge 
                         key={skill} 
                         variant="secondary" 
-                        className="bg-white/5 hover:bg-primary/20 text-muted-foreground hover:text-primary transition-colors cursor-default"
+                        className="bg-white/5 hover:bg-primary/20 text-muted-foreground hover:text-primary transition-all duration-200 cursor-default border-white/5 hover:border-primary/30"
                       >
                         {skill}
                       </Badge>
