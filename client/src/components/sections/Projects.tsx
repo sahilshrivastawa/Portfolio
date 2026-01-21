@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { ExternalLink, Github, Rocket, Layers, Cpu, Globe } from "lucide-react";
 
 import project1 from "@assets/generated_images/project_thumbnail_data_visualization.png";
