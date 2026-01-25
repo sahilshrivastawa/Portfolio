@@ -4,8 +4,9 @@ import { Badge } from "@/components/ui/badge";
 import { ExternalLink, Github, Rocket, Server, Brain, Shield, Cloud } from "lucide-react";
 
 import project1 from "@assets/generated_images/project_thumbnail_data_visualization.png";
-import project2 from "@assets/generated_images/project_thumbnail_code_editor.png";
-import project3 from "@assets/generated_images/project_thumbnail_mobile_app.png";
+import project2 from "@assets/generated_images/secure_file_system.png";
+import project3 from "@assets/generated_images/nova_assistant.png";
+import project4 from "@assets/generated_images/mlops_pipeline.png";
 
 const projects = [
   {
@@ -44,7 +45,7 @@ const projects = [
     role: "ML Engineer",
     impact: "Implemented experiment tracking and monitoring using MLflow and Airflow.",
     tags: ["Python", "Scikit-Learn", "Docker", "FastAPI", "MLflow", "Airflow"],
-    image: project1, // Reusing for variety
+    image: project4,
     links: { demo: "#", github: "#" },
     icon: <Cloud className="w-5 h-5" />
   }
