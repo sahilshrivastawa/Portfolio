@@ -55,10 +55,10 @@ export function Navbar() {
           ))}
           <div className="h-4 w-px bg-border mx-2" />
           <div className="flex gap-4">
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
+            <a href="https://github.com/sahilshrivastawa" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
               <Github className="w-5 h-5" />
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
+            <a href="https://www.linkedin.com/in/sahilkumar-2dev0/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
               <Linkedin className="w-5 h-5" />
             </a>
           </div>
@@ -90,10 +90,10 @@ export function Navbar() {
                 </button>
               ))}
               <div className="flex gap-4 mt-4 pt-4 border-t border-white/10">
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-muted-foreground">
+                <a href="https://github.com/sahilshrivastawa" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-muted-foreground">
                   <Github className="w-5 h-5" /> GitHub
                 </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-muted-foreground">
+                <a href="https://www.linkedin.com/in/sahilkumar-2dev0/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-muted-foreground">
                   <Linkedin className="w-5 h-5" /> LinkedIn
                 </a>
               </div>

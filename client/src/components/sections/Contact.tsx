@@ -91,10 +91,10 @@ export function Contact() {
               </div>
 
               <div className="flex items-center gap-4 mt-8">
-                <a href="https://linkedin.com" target="_blank" className="p-3 rounded-lg bg-white/5 hover:bg-primary/20 text-muted-foreground hover:text-primary transition-all">
+                <a href="https://www.linkedin.com/in/sahilkumar-2dev0/" target="_blank" className="p-3 rounded-lg bg-white/5 hover:bg-primary/20 text-muted-foreground hover:text-primary transition-all">
                   <Linkedin size={24} />
                 </a>
-                <a href="https://github.com" target="_blank" className="p-3 rounded-lg bg-white/5 hover:bg-primary/20 text-muted-foreground hover:text-primary transition-all">
+                <a href="https://github.com/sahilshrivastawa" target="_blank" className="p-3 rounded-lg bg-white/5 hover:bg-primary/20 text-muted-foreground hover:text-primary transition-all">
                   <Github size={24} />
                 </a>
               </div>
