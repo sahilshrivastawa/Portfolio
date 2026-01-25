@@ -17,7 +17,7 @@ const skillCategories = [
   {
     title: "Frontend",
     icon: <Layout className="w-8 h-8 text-cyan-400" />,
-    skills: ["HTML", "Bootstrap", "Tailwind CSS", "React.js", "JavaScript (ES6+)"]
+    skills: ["HTML5", "CSS3", "Bootstrap", "Tailwind CSS", "React.js", "Next.js", "JavaScript (ES6+)"]
   },
   {
     title: "Databases",

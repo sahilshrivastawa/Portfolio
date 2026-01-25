@@ -1,52 +1,64 @@
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ExternalLink, Github, Rocket, Server, Brain, Shield, Cloud } from "lucide-react";
+import { ExternalLink, Github, Rocket, Server, Brain, Shield, Cloud, LineChart } from "lucide-react";
 
 import project1 from "@assets/generated_images/project_thumbnail_data_visualization.png";
 import project2 from "@assets/generated_images/project_thumbnail_code_editor.png";
 import project3 from "@assets/generated_images/project_thumbnail_mobile_app.png";
+import infinezeImg from "@assets/generated_images/infineze_preview.png";
+import tradingImg from "@assets/generated_images/trading_simulator_preview.png";
 
 const projects = [
   {
+    title: "INFINEZE — Client Website (Freelance)",
+    description: "Developed a professional, mobile-first business website focused on performance and brand presence. Delivered interactive UI components and SEO optimization.",
+    role: "Freelance Developer",
+    impact: "Achieved 100% mobile responsiveness and significantly improved brand visibility through SEO optimization.",
+    tags: ["React.js", "Tailwind CSS"],
+    image: infinezeImg,
+    links: { demo: "#", github: "#" },
+    icon: <Rocket className="w-5 h-5" />
+  },
+  {
     title: "MyITS — Centralized Academic Platform",
-    description: "Designed scalable REST APIs for multi-user workflows with role-based access. Deployed cloud-ready backend services following SDLC practices.",
+    description: "A cloud-based academic management system for 500+ users with secure login and multi-role access. Designed responsive dashboards and integrated REST APIs.",
     role: "Full Stack Developer",
-    impact: "Collaborated on multi-user workflow architecture and cloud-ready service deployment.",
-    tags: ["React", "Spring Boot", "MySQL", "MongoDB"],
+    impact: "Designed and integrated REST APIs for real-time academic operations and secure grade tracking.",
+    tags: ["React (Vite)", "Spring Boot", "MySQL", "MongoDB"],
     image: project1,
     links: { demo: "#", github: "#" },
     icon: <Server className="w-5 h-5" />
   },
   {
-    title: "Secure File System",
-    description: "Application for secure file upload with JWT-based authentication and role-based access control (RBAC). Built with ASP.NET Core REST APIs.",
-    role: "Backend Lead",
-    impact: "Ensured secure file management and robust authorization using JWT and SQL Server.",
-    tags: ["C#", "ASP.NET Core", "SQL Server", "JWT"],
-    image: project2,
+    title: "ScanPayEat — QR-based Ordering System",
+    description: "Offline-first food ordering app enabling QR-based menu access and digital payments. Optimized for low-network areas using PWA caching.",
+    role: "Full Stack Developer",
+    impact: "Implemented PWA caching for offline menu access and real-time order tracking.",
+    tags: ["MongoDB", "Express.js", "React.js", "Node.js"],
+    image: project3,
     links: { demo: "#", github: "#" },
-    icon: <Shield className="w-5 h-5" />
+    icon: <ExternalLink className="w-5 h-5" />
+  },
+  {
+    title: "ML Based Trading Simulator",
+    description: "Built a stock market trading simulator using machine learning for price prediction and trend analysis. Integrated real-time data visualization.",
+    role: "ML Engineer",
+    impact: "Implemented price prediction models and real-time data visualization for informed trading decisions.",
+    tags: ["Python", "Scikit-Learn", "Pandas", "Matplotlib"],
+    image: tradingImg,
+    links: { demo: "#", github: "#" },
+    icon: <LineChart className="w-5 h-5" />
   },
   {
     title: "NOVA — Next-Gen Virtual Assistant",
     description: "Desktop voice assistant for real-time task automation and system monitoring using natural voice interaction and computer vision.",
     role: "Python Developer",
-    impact: "Integrated OpenCV and Speech Recognition for smart command execution and system monitoring.",
+    impact: "Integrated natural voice interaction and computer vision for smart command execution.",
     tags: ["Python", "OpenCV", "PyAudio", "SpeechRecognition"],
-    image: project3,
+    image: project2,
     links: { demo: "#", github: "#" },
     icon: <Brain className="w-5 h-5" />
-  },
-  {
-    title: "MLOps End-to-End Pipeline",
-    description: "End-to-end ML pipeline covering data preprocessing, model training, tracking, deployment, and monitoring.",
-    role: "ML Engineer",
-    impact: "Implemented experiment tracking and monitoring using MLflow and Airflow.",
-    tags: ["Python", "Scikit-Learn", "Docker", "FastAPI", "MLflow", "Airflow"],
-    image: project1, // Reusing for variety
-    links: { demo: "#", github: "#" },
-    icon: <Cloud className="w-5 h-5" />
   }
 ];
 
