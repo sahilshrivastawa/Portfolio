@@ -32,7 +32,7 @@ export function Hero() {
             </div>
             
             <h1 className="text-5xl md:text-7xl font-bold font-heading leading-tight mb-6">
-              I'm <span className="text-gradient">Sahil Kumar</span>
+              I am <span className="text-gradient">Sahil Kumar</span>
             </h1>
             
             <p className="text-xl text-muted-foreground mb-8 max-w-lg leading-relaxed">
