@@ -10,14 +10,24 @@ const skillCategories = [
     skills: ["Java", "C#", "Python", "PHP", "SQL", "C++"]
   },
   {
-    title: "AI / ML",
-    icon: <Brain className="w-8 h-8 text-pink-400" />,
-    skills: ["MLOps", "NumPy", "Pandas", "Scikit-Learn", "PyTorch", "TensorFlow", "Transformers", "LLM Fundamentals"]
-  },
-  {
     title: "Backend",
     icon: <Server className="w-8 h-8 text-violet-400" />,
     skills: ["Spring Boot", "ASP.NET Core", "Node.js", "RESTful APIs", "JWT", "OAuth"]
+  },
+  {
+    title: "Frontend",
+    icon: <Layout className="w-8 h-8 text-cyan-400" />,
+    skills: ["HTML", "Bootstrap", "Tailwind CSS", "React.js", "JavaScript (ES6+)"]
+  },
+  {
+    title: "Databases",
+    icon: <Database className="w-8 h-8 text-amber-400" />,
+    skills: ["MySQL", "MongoDB", "Firebase Realtime Database", "SQL Server"]
+  },
+  {
+    title: "AI / ML",
+    icon: <Brain className="w-8 h-8 text-pink-400" />,
+    skills: ["MLOps", "NumPy", "Pandas", "Scikit-Learn", "PyTorch", "TensorFlow", "Transformers", "LLM Fundamentals"]
   },
   {
     title: "Tools & Platforms",
