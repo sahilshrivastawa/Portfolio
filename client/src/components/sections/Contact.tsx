@@ -99,6 +99,18 @@ export function Contact() {
                 </a>
               </div>
             </div>
+
+            <div className="mt-12 p-6 rounded-2xl bg-gradient-to-br from-primary/20 to-violet-500/20 border border-white/5">
+              <h4 className="font-bold text-lg mb-2 text-foreground">Looking for a Software Dev?</h4>
+              <p className="text-sm text-muted-foreground mb-4">
+                I'm currently available for full-time positions and exciting projects.
+              </p>
+              <Button className="w-full bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/25" asChild>
+                <a href="/resume.pdf" download="Sahil_Kumar_Resume.pdf">
+                  Download Resume
+                </a>
+              </Button>
+            </div>
           </motion.div>
 
           <motion.div

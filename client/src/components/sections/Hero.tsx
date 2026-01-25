@@ -40,11 +40,22 @@ export function Hero() {
             </p>
             
             <div className="flex flex-wrap gap-4">
-              <Button size="lg" className="rounded-full text-base px-8 bg-primary hover:bg-primary/90 text-white shadow-[0_0_20px_rgba(59,130,246,0.5)] transition-all hover:scale-105">
+              <Button 
+                size="lg" 
+                className="rounded-full text-base px-8 bg-primary hover:bg-primary/90 text-white shadow-[0_0_20px_rgba(59,130,246,0.5)] transition-all hover:scale-105"
+                onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
+              >
                 View Projects
               </Button>
-              <Button variant="outline" size="lg" className="rounded-full text-base px-8 border-white/10 hover:bg-white/5 hover:text-white">
-                Download Resume
+              <Button 
+                variant="outline" 
+                size="lg" 
+                className="rounded-full text-base px-8 border-white/10 hover:bg-white/5 hover:text-white"
+                asChild
+              >
+                <a href="/resume.pdf" download="Sahil_Kumar_Resume.pdf">
+                  Download Resume
+                </a>
               </Button>
             </div>
           </motion.div>
