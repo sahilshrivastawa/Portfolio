@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
+import { Mail, MapPin, Phone, Linkedin, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
-import { Mail, MapPin, Phone } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -38,7 +38,7 @@ export function Contact() {
     console.log(values);
     toast({
       title: "Message Sent!",
-      description: "Thanks for reaching out. I'll get back to you soon.",
+      description: "Thanks for reaching out, Sahil will get back to you soon.",
     });
     form.reset();
   }
@@ -53,9 +53,9 @@ export function Contact() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-5xl font-bold font-heading mb-4">Get In <span className="text-gradient">Touch</span></h2>
+          <h2 className="text-3xl md:text-5xl font-bold font-heading mb-4">Connect with <span className="text-gradient">Sahil</span></h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            Have a project in mind or just want to say hi? I'm always open to discussing new opportunities and ideas.
+            Open to discussing full-stack, backend, and AI/ML opportunities.
           </p>
         </motion.div>
 
@@ -66,15 +66,17 @@ export function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h3 className="text-2xl font-bold font-heading mb-6">Contact Information</h3>
+            <h3 className="text-2xl font-bold font-heading mb-6">Contact Info</h3>
             <div className="space-y-6">
               <div className="flex items-start gap-4">
                 <div className="p-3 rounded-lg bg-primary/10 text-primary">
                   <Mail size={24} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-foreground">Email Me</h4>
-                  <a href="mailto:hello@example.com" className="text-muted-foreground hover:text-primary transition-colors">hello@example.com</a>
+                  <h4 className="font-bold text-foreground">Email</h4>
+                  <a href="mailto:sahilshrivastav2329@gmail.com" className="text-muted-foreground hover:text-primary transition-colors tracking-tight">
+                    sahilshrivastav2329@gmail.com
+                  </a>
                 </div>
               </div>
               
@@ -83,30 +85,19 @@ export function Contact() {
                   <Phone size={24} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-foreground">Call Me</h4>
-                  <a href="tel:+1234567890" className="text-muted-foreground hover:text-primary transition-colors">+1 (555) 123-4567</a>
+                  <h4 className="font-bold text-foreground">Phone</h4>
+                  <a href="tel:+919341728338" className="text-muted-foreground hover:text-primary transition-colors">+91-9341728338</a>
                 </div>
               </div>
-              
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-lg bg-primary/10 text-primary">
-                  <MapPin size={24} />
-                </div>
-                <div>
-                  <h4 className="font-bold text-foreground">Location</h4>
-                  <p className="text-muted-foreground">San Francisco, CA</p>
-                </div>
-              </div>
-            </div>
 
-            <div className="mt-12 p-6 rounded-2xl bg-gradient-to-br from-primary/20 to-violet-500/20 border border-white/5">
-              <h4 className="font-bold text-lg mb-2">Looking for a Senior Dev?</h4>
-              <p className="text-sm text-muted-foreground mb-4">
-                I'm currently available for freelance work and full-time positions.
-              </p>
-              <Button className="w-full bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/25">
-                Download Resume
-              </Button>
+              <div className="flex items-center gap-4 mt-8">
+                <a href="https://linkedin.com" target="_blank" className="p-3 rounded-lg bg-white/5 hover:bg-primary/20 text-muted-foreground hover:text-primary transition-all">
+                  <Linkedin size={24} />
+                </a>
+                <a href="https://github.com" target="_blank" className="p-3 rounded-lg bg-white/5 hover:bg-primary/20 text-muted-foreground hover:text-primary transition-all">
+                  <Github size={24} />
+                </a>
+              </div>
             </div>
           </motion.div>
 
@@ -127,7 +118,7 @@ export function Contact() {
                         <FormItem>
                           <FormLabel>Name</FormLabel>
                           <FormControl>
-                            <Input placeholder="John Doe" {...field} className="bg-background/50 border-white/10 focus:border-primary/50" />
+                            <Input placeholder="Your Name" {...field} className="bg-background/50 border-white/10" />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -140,7 +131,7 @@ export function Contact() {
                         <FormItem>
                           <FormLabel>Email</FormLabel>
                           <FormControl>
-                            <Input placeholder="john@example.com" {...field} className="bg-background/50 border-white/10 focus:border-primary/50" />
+                            <Input placeholder="your@email.com" {...field} className="bg-background/50 border-white/10" />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -153,17 +144,13 @@ export function Contact() {
                         <FormItem>
                           <FormLabel>Message</FormLabel>
                           <FormControl>
-                            <Textarea 
-                              placeholder="Tell me about your project..." 
-                              className="min-h-[150px] bg-background/50 border-white/10 focus:border-primary/50" 
-                              {...field} 
-                            />
+                            <Textarea placeholder="How can I help you?" className="min-h-[120px] bg-background/50 border-white/10" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
-                    <Button type="submit" className="w-full bg-white text-black hover:bg-white/90 font-bold">
+                    <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-white font-bold">
                       Send Message
                     </Button>
                   </form>

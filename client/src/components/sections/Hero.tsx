@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Code2, Terminal } from "lucide-react";
+import { ArrowDown, Code2, Terminal, Cpu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroBg from "@assets/generated_images/dark_abstract_technical_wireframe_background.png";
 import avatar from "@assets/generated_images/modern_developer_avatar_placeholder.png";
@@ -10,7 +10,6 @@ export function Hero() {
       id="about" 
       className="relative min-h-screen flex items-center pt-20 overflow-hidden"
     >
-      {/* Background with overlay */}
       <div 
         className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-20"
         style={{ backgroundImage: `url(${heroBg})` }}
@@ -29,23 +28,23 @@ export function Hero() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
               </span>
-              Available for new projects
+              Software Developer • AI/ML Enthusiast
             </div>
             
             <h1 className="text-5xl md:text-7xl font-bold font-heading leading-tight mb-6">
-              Building <span className="text-gradient">Digital Experiences</span> That Matter.
+              I'm <span className="text-gradient">Sahil Kumar</span>
             </h1>
             
             <p className="text-xl text-muted-foreground mb-8 max-w-lg leading-relaxed">
-              I'm a Full Stack Design Engineer crafting high-performance, accessible, and aesthetic web applications using modern technologies.
+              Software Developer with experience in AI/ML, Data Science, and Full-Stack development. Building scalable applications and AI-powered solutions.
             </p>
             
             <div className="flex flex-wrap gap-4">
               <Button size="lg" className="rounded-full text-base px-8 bg-primary hover:bg-primary/90 text-white shadow-[0_0_20px_rgba(59,130,246,0.5)] transition-all hover:scale-105">
-                View My Work
+                View Projects
               </Button>
               <Button variant="outline" size="lg" className="rounded-full text-base px-8 border-white/10 hover:bg-white/5 hover:text-white">
-                Contact Me
+                Download Resume
               </Button>
             </div>
           </motion.div>
@@ -60,11 +59,10 @@ export function Hero() {
               <div className="absolute inset-0 bg-primary/20 rounded-full blur-[100px] animate-pulse" />
               <img 
                 src={avatar} 
-                alt="Profile" 
+                alt="Sahil Kumar" 
                 className="relative z-10 w-full h-full object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500"
               />
               
-              {/* Floating Cards */}
               <motion.div 
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
@@ -74,8 +72,8 @@ export function Hero() {
                   <Code2 size={24} />
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Clean Code</p>
-                  <p className="font-bold">Always</p>
+                  <p className="text-xs text-muted-foreground">Backend</p>
+                  <p className="font-bold text-sm">Spring Boot / .NET</p>
                 </div>
               </motion.div>
 
@@ -85,11 +83,11 @@ export function Hero() {
                 className="absolute bottom-20 left-0 p-4 glass-card rounded-2xl flex items-center gap-3"
               >
                 <div className="p-2 bg-violet-500/20 rounded-lg text-violet-400">
-                  <Terminal size={24} />
+                  <Cpu size={24} />
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Problem Solver</p>
-                  <p className="font-bold">Expert</p>
+                  <p className="text-xs text-muted-foreground">AI / ML</p>
+                  <p className="font-bold text-sm">PyTorch / MLOps</p>
                 </div>
               </motion.div>
             </div>

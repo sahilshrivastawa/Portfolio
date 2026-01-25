@@ -1,35 +1,34 @@
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Code, Database, Layout, Server, Smartphone, Wrench } from "lucide-react";
+import { Code, Database, Layout, Server, Brain, Cloud, Terminal } from "lucide-react";
 
 const skillCategories = [
   {
-    title: "Frontend",
-    icon: <Layout className="w-8 h-8 text-blue-400" />,
-    skills: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Framer Motion", "Vue.js", "Three.js", "Redux"]
+    title: "Languages",
+    icon: <Terminal className="w-8 h-8 text-blue-400" />,
+    skills: ["Java", "C#", "Python", "PHP", "SQL", "C++"]
+  },
+  {
+    title: "AI / ML",
+    icon: <Brain className="w-8 h-8 text-pink-400" />,
+    skills: ["MLOps", "NumPy", "Pandas", "Scikit-Learn", "PyTorch", "TensorFlow", "Transformers", "LLM Fundamentals"]
   },
   {
     title: "Backend",
     icon: <Server className="w-8 h-8 text-violet-400" />,
-    skills: ["Node.js", "Express", "Python", "Django", "PostgreSQL", "MongoDB", "GraphQL", "Redis"]
+    skills: ["Spring Boot", "ASP.NET Core", "Node.js", "RESTful APIs", "JWT", "OAuth"]
   },
   {
-    title: "Tools & DevOps",
-    icon: <Wrench className="w-8 h-8 text-emerald-400" />,
-    skills: ["Git", "Docker", "AWS", "CI/CD", "Linux", "Nginx", "Jest", "Webpack"]
-  },
-  {
-    title: "Mobile & Other",
-    icon: <Smartphone className="w-8 h-8 text-pink-400" />,
-    skills: ["React Native", "Flutter", "UI/UX Design", "Figma", "Agile", "WebSockets"]
+    title: "Tools & Platforms",
+    icon: <Cloud className="w-8 h-8 text-emerald-400" />,
+    skills: ["AWS", "Docker", "Firebase", "Git", "GitHub Actions", "Swagger", "Postman"]
   }
 ];
 
 export function Skills() {
   return (
     <section id="skills" className="py-32 relative bg-background/50 overflow-hidden">
-      {/* Background glow effects */}
       <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[150px] -z-10" />
       <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-violet-500/10 rounded-full blur-[150px] -z-10" />
       
@@ -43,7 +42,7 @@ export function Skills() {
         >
           <h2 className="text-4xl md:text-6xl font-bold font-heading mb-6">Technical <span className="text-gradient">Skills</span></h2>
           <p className="text-muted-foreground text-lg max-w-3xl mx-auto leading-relaxed">
-            A comprehensive overview of my expertise and the modern technologies I use to build scalable digital solutions.
+            Proficient in full-stack development, AI/ML pipelines, and scalable backend architectures.
           </p>
         </motion.div>
 
@@ -57,7 +56,6 @@ export function Skills() {
               transition={{ duration: 0.6, delay: index * 0.1 }}
             >
               <Card className="h-full bg-card/30 backdrop-blur-xl border-white/5 hover:border-primary/40 transition-all duration-700 group relative overflow-hidden shadow-2xl hover:shadow-primary/10 hover:-translate-y-3">
-                {/* Subtle internal gradient glow on hover */}
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-violet-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                 
                 <CardContent className="p-12 relative z-10">
@@ -70,7 +68,7 @@ export function Skills() {
                         {category.title}
                       </h3>
                       <p className="text-muted-foreground text-sm max-w-xs">
-                        Specialized in building robust and scalable {category.title.toLowerCase()} architectures.
+                        Expertise in {category.title.toLowerCase()} for building modern software systems.
                       </p>
                     </div>
                   </div>
@@ -87,8 +85,6 @@ export function Skills() {
                     ))}
                   </div>
                 </CardContent>
-                
-                {/* Accent glow corner */}
                 <div className="absolute -top-10 -right-10 w-32 h-32 bg-primary/20 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
               </Card>
             </motion.div>

@@ -1,8 +1,7 @@
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ExternalLink, Github, Rocket, Layers, Cpu, Globe } from "lucide-react";
+import { ExternalLink, Github, Rocket, Server, Brain, Shield, Cloud } from "lucide-react";
 
 import project1 from "@assets/generated_images/project_thumbnail_data_visualization.png";
 import project2 from "@assets/generated_images/project_thumbnail_code_editor.png";
@@ -10,34 +9,44 @@ import project3 from "@assets/generated_images/project_thumbnail_mobile_app.png"
 
 const projects = [
   {
-    title: "Analytics Dashboard Pro",
-    description: "A high-performance real-time data visualization platform processing millions of events per second with WebGL. Designed for massive scale and low-latency feedback.",
-    role: "Lead Frontend Developer",
-    impact: "Reduced data latency by 60% using optimized WebGL buffers and custom worker threads.",
-    tags: ["React", "WebGL", "TypeScript", "Node.js"],
+    title: "MyITS — Centralized Academic Platform",
+    description: "Designed scalable REST APIs for multi-user workflows with role-based access. Deployed cloud-ready backend services following SDLC practices.",
+    role: "Full Stack Developer",
+    impact: "Collaborated on multi-user workflow architecture and cloud-ready service deployment.",
+    tags: ["React", "Spring Boot", "MySQL", "MongoDB"],
     image: project1,
     links: { demo: "#", github: "#" },
-    icon: <Layers className="w-5 h-5" />
+    icon: <Server className="w-5 h-5" />
   },
   {
-    title: "CodeSync Editor",
-    description: "Cloud-based collaborative IDE featuring real-time syntax highlighting, multiple cursors, and AI completion. Built for the modern developer workflow.",
-    role: "Full Stack Engineer",
-    impact: "Implemented Operational Transformation logic for 99.9% sync accuracy across concurrent sessions.",
-    tags: ["Vue.js", "WebSockets", "Go", "Docker"],
+    title: "Secure File System",
+    description: "Application for secure file upload with JWT-based authentication and role-based access control (RBAC). Built with ASP.NET Core REST APIs.",
+    role: "Backend Lead",
+    impact: "Ensured secure file management and robust authorization using JWT and SQL Server.",
+    tags: ["C#", "ASP.NET Core", "SQL Server", "JWT"],
     image: project2,
     links: { demo: "#", github: "#" },
-    icon: <Cpu className="w-5 h-5" />
+    icon: <Shield className="w-5 h-5" />
   },
   {
-    title: "Nova Mobile App",
-    description: "Cross-platform fitness tracking application with social features, gamification, and health device integration. A seamless mobile experience for thousands.",
-    role: "Mobile App Architect",
-    impact: "Scaled architecture to support 50k+ daily active users with sub-100ms response times.",
-    tags: ["React Native", "Firebase", "Redux", "GraphQL"],
+    title: "NOVA — Next-Gen Virtual Assistant",
+    description: "Desktop voice assistant for real-time task automation and system monitoring using natural voice interaction and computer vision.",
+    role: "Python Developer",
+    impact: "Integrated OpenCV and Speech Recognition for smart command execution and system monitoring.",
+    tags: ["Python", "OpenCV", "PyAudio", "SpeechRecognition"],
     image: project3,
     links: { demo: "#", github: "#" },
-    icon: <Globe className="w-5 h-5" />
+    icon: <Brain className="w-5 h-5" />
+  },
+  {
+    title: "MLOps End-to-End Pipeline",
+    description: "End-to-end ML pipeline covering data preprocessing, model training, tracking, deployment, and monitoring.",
+    role: "ML Engineer",
+    impact: "Implemented experiment tracking and monitoring using MLflow and Airflow.",
+    tags: ["Python", "Scikit-Learn", "Docker", "FastAPI", "MLflow", "Airflow"],
+    image: project1, // Reusing for variety
+    links: { demo: "#", github: "#" },
+    icon: <Cloud className="w-5 h-5" />
   }
 ];
 
@@ -54,7 +63,7 @@ export function Projects() {
         >
           <h2 className="text-4xl md:text-6xl font-bold font-heading mb-6">Project <span className="text-gradient">Experience</span></h2>
           <p className="text-muted-foreground text-lg max-w-3xl mx-auto leading-relaxed">
-            Deep dives into technical challenges I've solved and the real-world impact of my contributions.
+            Hands-on experience building full-stack applications, secure systems, and AI/ML pipelines.
           </p>
         </motion.div>
 
@@ -69,7 +78,6 @@ export function Projects() {
             >
               <Card className="bg-card/40 backdrop-blur-xl border-white/5 overflow-hidden group hover:border-primary/40 transition-all duration-700">
                 <div className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'}`}>
-                  {/* Large Image Section */}
                   <div className="lg:w-1/2 relative h-[300px] lg:h-auto overflow-hidden">
                     <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity z-10" />
                     <img 
@@ -84,23 +92,19 @@ export function Projects() {
                     </div>
                   </div>
                   
-                  {/* Content Section */}
                   <CardContent className="lg:w-1/2 p-10 lg:p-16 flex flex-col justify-center">
                     <div className="flex justify-between items-center mb-8">
                       <div className="flex items-center gap-4">
                         <div className="p-3 rounded-xl bg-primary/10 text-primary">
                           {project.icon}
                         </div>
-                        <h3 className="text-3xl lg:text-4xl font-bold font-heading group-hover:text-primary transition-colors tracking-tight">
+                        <h3 className="text-3xl lg:text-4xl font-bold font-heading group-hover:text-primary transition-colors tracking-tight leading-tight">
                           {project.title}
                         </h3>
                       </div>
                       <div className="flex gap-4">
                         <a href={project.links.github} className="p-2 text-muted-foreground hover:text-white transition-colors bg-white/5 rounded-lg border border-white/5">
                           <Github size={20} />
-                        </a>
-                        <a href={project.links.demo} className="p-2 text-muted-foreground hover:text-white transition-colors bg-white/5 rounded-lg border border-white/5">
-                          <ExternalLink size={20} />
                         </a>
                       </div>
                     </div>
@@ -114,7 +118,7 @@ export function Projects() {
                         <Rocket size={60} className="text-primary group-hover/impact:scale-110 transition-transform duration-500" />
                       </div>
                       <div className="flex items-center gap-3 text-sm font-bold text-primary mb-3 uppercase tracking-widest relative z-10">
-                        <Rocket size={16} /> Technical Impact
+                        <Rocket size={16} /> Key Achievement
                       </div>
                       <p className="text-lg text-foreground font-medium leading-relaxed relative z-10">
                         {project.impact}
