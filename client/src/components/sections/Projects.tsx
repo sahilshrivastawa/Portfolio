@@ -3,11 +3,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ExternalLink, Github, Rocket, Server, Brain, Shield, Cloud, LineChart } from "lucide-react";
 
-import project1 from "@assets/generated_images/project_thumbnail_data_visualization.png";
-import project2 from "@assets/generated_images/project_thumbnail_code_editor.png";
-import project3 from "@assets/generated_images/project_thumbnail_mobile_app.png";
-import infinezeImg from "@assets/generated_images/infineze_preview.png";
-import tradingImg from "@assets/generated_images/trading_simulator_preview.png";
+import infinezeImg from "../assets/generated_images/infineze_preview.png";
+import tradingImg from "../assets/generated_images/trading_simulator_preview.png";
+import academicImg from "../assets/generated_images/academic_dashboard.png";
+import foodImg from "../assets/generated_images/food_app_preview.png";
+import voiceImg from "../assets/generated_images/voice_assistant_viz.png";
 
 const projects = [
   {
@@ -26,7 +26,7 @@ const projects = [
     role: "Full Stack Developer",
     impact: "Designed and integrated REST APIs for real-time academic operations and secure grade tracking.",
     tags: ["React (Vite)", "Spring Boot", "MySQL", "MongoDB"],
-    image: project1,
+    image: academicImg,
     links: { demo: "#", github: "#" },
     icon: <Server className="w-5 h-5" />
   },
@@ -36,7 +36,7 @@ const projects = [
     role: "Full Stack Developer",
     impact: "Implemented PWA caching for offline menu access and real-time order tracking.",
     tags: ["MongoDB", "Express.js", "React.js", "Node.js"],
-    image: project3,
+    image: foodImg,
     links: { demo: "#", github: "#" },
     icon: <ExternalLink className="w-5 h-5" />
   },
@@ -56,7 +56,7 @@ const projects = [
     role: "Python Developer",
     impact: "Integrated natural voice interaction and computer vision for smart command execution.",
     tags: ["Python", "OpenCV", "PyAudio", "SpeechRecognition"],
-    image: project2,
+    image: voiceImg,
     links: { demo: "#", github: "#" },
     icon: <Brain className="w-5 h-5" />
   }
