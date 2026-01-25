@@ -39,7 +39,7 @@ export function Navbar() {
     >
       <div className="container mx-auto px-6 flex justify-between items-center">
         <Link href="/" className="text-xl font-bold font-heading tracking-tighter text-foreground hover:text-primary transition-colors cursor-pointer">
-          DEV<span className="text-primary">.PORTFOLIO</span>
+          SAHIL<span className="text-primary">.PORTFOLIO</span>
         </Link>
 
         {/* Desktop Nav */}
