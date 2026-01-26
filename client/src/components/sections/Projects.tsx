@@ -44,7 +44,7 @@ const projects = [
     role: "ML Engineer",
     impact: "Implemented experiment tracking and monitoring using MLflow and Airflow.",
     tags: ["Python", "Scikit-Learn", "Docker", "FastAPI", "MLflow", "Airflow"],
-    image: project1, // Reusing for variety
+    image: undefined,
     links: { demo: "#", github: "#" },
     icon: <Cloud className="w-5 h-5" />
   }
@@ -77,19 +77,21 @@ export function Projects() {
               transition={{ duration: 0.6, delay: index * 0.1 }}
             >
               <Card className="bg-card/40 backdrop-blur-xl border-white/5 overflow-hidden group hover:border-primary/40 transition-all duration-700 h-full flex flex-col">
-                <div className="relative h-48 overflow-hidden">
-                  <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity z-10" />
-                  <img 
-                    src={project.image} 
-                    alt={project.title} 
-                    className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000"
-                  />
-                  <div className="absolute top-4 left-4 z-20">
-                    <div className="px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/10 text-[10px] font-bold uppercase tracking-widest text-primary shadow-xl">
-                      {project.role}
+                {project.image && (
+                  <div className="relative h-48 overflow-hidden">
+                    <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity z-10" />
+                    <img 
+                      src={project.image} 
+                      alt={project.title} 
+                      className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000"
+                    />
+                    <div className="absolute top-4 left-4 z-20">
+                      <div className="px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/10 text-[10px] font-bold uppercase tracking-widest text-primary shadow-xl">
+                        {project.role}
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
                 
                 <CardContent className="p-6 flex flex-col flex-grow">
                   <div className="flex justify-between items-start mb-4">
