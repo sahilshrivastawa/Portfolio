@@ -67,73 +67,66 @@ export function Projects() {
           </p>
         </motion.div>
 
-        <div className="space-y-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
           {projects.map((project, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
             >
-              <Card className="bg-card/40 backdrop-blur-xl border-white/5 overflow-hidden group hover:border-primary/40 transition-all duration-700">
-                <div className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'}`}>
-                  <div className="lg:w-1/2 relative h-[300px] lg:h-auto overflow-hidden">
-                    <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity z-10" />
-                    <img 
-                      src={project.image} 
-                      alt={project.title} 
-                      className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000"
-                    />
-                    <div className="absolute top-8 left-8 z-20">
-                      <div className="px-6 py-2 rounded-full bg-black/80 backdrop-blur-xl border border-white/10 text-xs font-bold uppercase tracking-[0.2em] text-primary shadow-2xl">
-                        {project.role}
-                      </div>
+              <Card className="bg-card/40 backdrop-blur-xl border-white/5 overflow-hidden group hover:border-primary/40 transition-all duration-700 h-full flex flex-col">
+                <div className="relative h-48 overflow-hidden">
+                  <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity z-10" />
+                  <img 
+                    src={project.image} 
+                    alt={project.title} 
+                    className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000"
+                  />
+                  <div className="absolute top-4 left-4 z-20">
+                    <div className="px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/10 text-[10px] font-bold uppercase tracking-widest text-primary shadow-xl">
+                      {project.role}
                     </div>
                   </div>
-                  
-                  <CardContent className="lg:w-1/2 p-10 lg:p-16 flex flex-col justify-center">
-                    <div className="flex justify-between items-center mb-8">
-                      <div className="flex items-center gap-4">
-                        <div className="p-3 rounded-xl bg-primary/10 text-primary">
-                          {project.icon}
-                        </div>
-                        <h3 className="text-3xl lg:text-4xl font-bold font-heading group-hover:text-primary transition-colors tracking-tight leading-tight">
-                          {project.title}
-                        </h3>
-                      </div>
-                      <div className="flex gap-4">
-                        <a href={project.links.github} className="p-2 text-muted-foreground hover:text-white transition-colors bg-white/5 rounded-lg border border-white/5">
-                          <Github size={20} />
-                        </a>
-                      </div>
-                    </div>
-                    
-                    <p className="text-muted-foreground text-lg mb-10 leading-relaxed">
-                      {project.description}
-                    </p>
-
-                    <div className="bg-gradient-to-br from-primary/10 to-transparent rounded-2xl p-8 mb-10 border border-primary/20 relative overflow-hidden group/impact">
-                      <div className="absolute top-0 right-0 p-4 opacity-10">
-                        <Rocket size={60} className="text-primary group-hover/impact:scale-110 transition-transform duration-500" />
-                      </div>
-                      <div className="flex items-center gap-3 text-sm font-bold text-primary mb-3 uppercase tracking-widest relative z-10">
-                        <Rocket size={16} /> Key Achievement
-                      </div>
-                      <p className="text-lg text-foreground font-medium leading-relaxed relative z-10">
-                        {project.impact}
-                      </p>
-                    </div>
-                    
-                    <div className="flex flex-wrap gap-3">
-                      {project.tags.map((tag) => (
-                        <Badge key={tag} variant="outline" className="px-4 py-1.5 rounded-full border-white/10 text-muted-foreground text-xs uppercase tracking-wider font-semibold group-hover:border-primary/30 transition-colors">
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-                  </CardContent>
                 </div>
+                
+                <CardContent className="p-6 flex flex-col flex-grow">
+                  <div className="flex justify-between items-start mb-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 rounded-lg bg-primary/10 text-primary">
+                        {project.icon}
+                      </div>
+                      <h3 className="text-xl font-bold font-heading group-hover:text-primary transition-colors tracking-tight leading-tight">
+                        {project.title}
+                      </h3>
+                    </div>
+                    <a href={project.links.github} className="p-1.5 text-muted-foreground hover:text-white transition-colors bg-white/5 rounded-lg border border-white/5 flex-shrink-0">
+                      <Github size={16} />
+                    </a>
+                  </div>
+                  
+                  <p className="text-muted-foreground text-sm mb-6 leading-relaxed flex-grow">
+                    {project.description}
+                  </p>
+
+                  <div className="bg-gradient-to-br from-primary/5 to-transparent rounded-xl p-4 mb-6 border border-primary/10 relative overflow-hidden">
+                    <div className="flex items-center gap-2 text-[10px] font-bold text-primary mb-2 uppercase tracking-widest">
+                      <Rocket size={12} /> Achievement
+                    </div>
+                    <p className="text-xs text-foreground font-medium leading-relaxed">
+                      {project.impact}
+                    </p>
+                  </div>
+                  
+                  <div className="flex flex-wrap gap-2 mt-auto">
+                    {project.tags.map((tag) => (
+                      <Badge key={tag} variant="outline" className="px-3 py-1 rounded-full border-white/5 text-muted-foreground text-[10px] uppercase tracking-wider font-semibold group-hover:border-primary/20 transition-colors">
+                        {tag}
+                      </Badge>
+                    ))}
+                  </div>
+                </CardContent>
               </Card>
             </motion.div>
           ))}
