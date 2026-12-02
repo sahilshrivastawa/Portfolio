@@ -1,38 +1,48 @@
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Code, Database, Layout, Server, Brain, Cloud, Terminal } from "lucide-react";
+import { Database, Layout, Server, Brain, Cloud, Terminal, TestTube2, Monitor } from "lucide-react";
 
 const skillCategories = [
   {
     title: "Languages",
     icon: <Terminal className="w-8 h-8 text-blue-400" />,
-    skills: ["Java", "C#", "Python", "PHP", "SQL", "C++"]
+    skills: ["Python", "SQL", "PL/SQL", "Java", "TypeScript"]
+  },
+  {
+    title: "Databases & ERP",
+    icon: <Database className="w-8 h-8 text-amber-400" />,
+    skills: ["Oracle Database", "Oracle APEX", "MySQL", "PostgreSQL"]
+  },
+  {
+    title: "Automation Testing",
+    icon: <TestTube2 className="w-8 h-8 text-emerald-400" />,
+    skills: ["Playwright", "FireFlink", "Manual Testing", "Functional Testing", "Regression Testing", "Smoke Testing", "Sanity Testing"]
   },
   {
     title: "Backend",
     icon: <Server className="w-8 h-8 text-violet-400" />,
-    skills: ["Spring Boot", "ASP.NET Core", "Node.js", "RESTful APIs", "JWT", "OAuth"]
+    skills: ["Node.js", "Spring Boot", "FastAPI", "RESTful APIs", "JWT / OAuth"]
   },
   {
     title: "Frontend",
     icon: <Layout className="w-8 h-8 text-cyan-400" />,
-    skills: ["HTML", "Bootstrap", "Tailwind CSS", "React.js", "JavaScript (ES6+)"]
+    skills: ["React.js", "HTML5", "Tailwind CSS", "JavaScript (ES6+)"]
   },
   {
-    title: "Databases",
-    icon: <Database className="w-8 h-8 text-amber-400" />,
-    skills: ["MySQL", "MongoDB", "Firebase Realtime Database", "SQL Server"]
-  },
-  {
-    title: "AI / ML",
+    title: "AI / ML & Data Science",
     icon: <Brain className="w-8 h-8 text-pink-400" />,
-    skills: ["MLOps", "NumPy", "Pandas", "Scikit-Learn", "PyTorch", "TensorFlow", "Transformers", "LLM Fundamentals"]
+    skills: ["Machine Learning", "Data Analysis", "NLP", "Computer Vision", "NumPy", "Pandas", "Scikit-learn", "Matplotlib"]
   },
   {
     title: "Tools & Platforms",
-    icon: <Cloud className="w-8 h-8 text-emerald-400" />,
-    skills: ["AWS", "Docker", "Firebase", "Git", "GitHub Actions", "Swagger", "Postman"]
+    icon: <Cloud className="w-8 h-8 text-sky-400" />,
+    skills: ["AWS", "Firebase Hosting", "Docker", "Git", "GitHub", "GitHub Actions", "Postman", "VS Code"]
+  },
+  {
+    title: "Operating Systems",
+    icon: <Monitor className="w-8 h-8 text-orange-400" />,
+    skills: ["Windows", "Linux"]
   }
 ];
 
@@ -52,7 +62,7 @@ export function Skills() {
         >
           <h2 className="text-4xl md:text-6xl font-bold font-heading mb-6">Technical <span className="text-gradient">Skills</span></h2>
           <p className="text-muted-foreground text-lg max-w-3xl mx-auto leading-relaxed">
-            Proficient in full-stack development, AI/ML pipelines, and scalable backend architectures.
+            Enterprise database development and test automation, backed by full-stack and AI/ML foundations.
           </p>
         </motion.div>
 
@@ -78,7 +88,7 @@ export function Skills() {
                         {category.title}
                       </h3>
                       <p className="text-muted-foreground text-sm max-w-xs">
-                        Expertise in {category.title.toLowerCase()} for building modern software systems.
+                        {category.skills.length} skills
                       </p>
                     </div>
                   </div>

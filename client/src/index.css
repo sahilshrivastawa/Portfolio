@@ -23,7 +23,7 @@
   --color-ring: hsl(var(--ring));
   
   --font-sans: "Inter", sans-serif;
-  --font-heading: "Space Grotesk", sans-serif;
+  --font-heading: "Manrope", "Inter", sans-serif;
   
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -31,57 +31,72 @@
 }
 
 :root {
-  /* Dark Mode Default Theme - "Midnight Code" */
-  --background: 224 71% 4%;
-  --foreground: 213 31% 91%;
-  
-  --card: 224 71% 6%;
-  --card-foreground: 213 31% 91%;
-  
-  --popover: 224 71% 4%;
-  --popover-foreground: 215 20.2% 65.1%;
-  
-  --primary: 210 100% 50%; /* Electric Blue */
-  --primary-foreground: 210 40% 98%;
-  
-  --secondary: 222.2 47.4% 11.2%;
-  --secondary-foreground: 210 40% 98%;
-  
-  --muted: 223 47% 11%;
-  --muted-foreground: 215.4 16.3% 56.9%;
-  
-  --accent: 216 34% 17%;
-  --accent-foreground: 210 40% 98%;
-  
-  --destructive: 0 62.8% 30.6%;
+  /* Professional dark theme — slate ink with a single restrained blue accent */
+  --background: 222 28% 6%;
+  --foreground: 210 20% 94%;
+
+  --card: 222 24% 9%;
+  --card-foreground: 210 20% 94%;
+
+  --popover: 222 24% 9%;
+  --popover-foreground: 210 20% 94%;
+
+  --primary: 214 90% 62%;
+  --primary-foreground: 222 28% 6%;
+
+  --secondary: 222 22% 11%;
+  --secondary-foreground: 210 20% 94%;
+
+  --muted: 222 20% 13%;
+  --muted-foreground: 217 12% 64%;
+
+  --accent: 222 20% 14%;
+  --accent-foreground: 210 20% 94%;
+
+  --destructive: 0 62.8% 45%;
   --destructive-foreground: 210 40% 98%;
-  
-  --border: 216 34% 17%;
-  --input: 216 34% 17%;
-  --ring: 210 100% 50%;
-  
-  --radius: 0.5rem;
+
+  --border: 222 18% 16%;
+  --input: 222 18% 18%;
+  --ring: 214 90% 62%;
+
+  --radius: 0.75rem;
 }
 
 @layer base {
   * {
     @apply border-border;
   }
-  body {
-    @apply font-sans antialiased bg-background text-foreground selection:bg-primary/20 selection:text-primary;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
-  
+  body {
+    @apply font-sans antialiased bg-background text-foreground selection:bg-primary/25 selection:text-foreground;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, hsl(214 90% 62% / 0.10), transparent 70%),
+      linear-gradient(hsl(210 20% 94% / 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(210 20% 94% / 0.025) 1px, transparent 1px);
+    background-size: 100% 100%, 64px 64px, 64px 64px;
+    background-attachment: fixed;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading tracking-tight;
   }
 }
 
 @layer utilities {
+  /* Kept for existing markup: a solid accent instead of a rainbow gradient */
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-linear-to-r from-primary via-blue-400 to-violet-500;
+    @apply text-primary;
   }
-  
+
   .glass-card {
-    @apply bg-card/50 backdrop-blur-md border border-white/5 shadow-xl;
+    @apply bg-card/80 backdrop-blur-sm border border-white/[0.06];
+  }
+
+  .section-alt {
+    @apply bg-secondary/40 border-y border-white/[0.04];
   }
 }
