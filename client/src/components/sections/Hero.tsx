@@ -1,113 +1,146 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Code2, Terminal, Cpu } from "lucide-react";
+import { ArrowRight, Download, MapPin, Briefcase, GraduationCap, Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroBg from "@assets/generated_images/dark_abstract_technical_wireframe_background.png";
-import avatar from "@assets/generated_images/modern_developer_avatar_placeholder.png";
+
+const stats = [
+  { value: "9+", label: "Enterprise projects" },
+  { value: "5", label: "ERP modules" },
+  { value: "Intl.", label: "Client base" },
+];
+
+const focus = ["Oracle SQL / PL-SQL", "Oracle APEX", "Python", "Playwright", "TypeScript", "ERP Systems"];
 
 export function Hero() {
   return (
-    <section 
-      id="about" 
-      className="relative min-h-screen flex items-center pt-20 overflow-hidden"
-    >
-      <div 
-        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-20"
-        style={{ backgroundImage: `url(${heroBg})` }}
-      />
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-background/0 via-background/50 to-background" />
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+    <section id="about" className="relative min-h-screen flex items-center pt-28 pb-20">
+      <div className="container mx-auto px-6">
+        <div className="grid lg:grid-cols-[1.25fr_1fr] gap-14 items-center">
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-              </span>
-              Software Developer • AI/ML Enthusiast
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/[0.03] text-xs font-medium text-muted-foreground mb-8">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              Software Engineer · Eastern Software Solutions
             </div>
-            
-            <h1 className="text-5xl md:text-7xl font-bold font-heading leading-tight mb-6">
-              <span className="text-gradient">Sahil Kumar</span>
+
+            <h1 className="text-5xl md:text-7xl font-extrabold font-heading leading-[1.05] mb-6 text-foreground">
+              Sahil Kumar
             </h1>
-            
-            <p className="text-xl text-muted-foreground mb-8 max-w-lg leading-relaxed">
-              Software Developer with experience in AI/ML, Data Science, and Full-Stack development. Building scalable applications and AI-powered solutions.
+            <p className="text-xl md:text-2xl font-heading font-semibold text-foreground/80 mb-6 max-w-xl leading-snug">
+              Building and testing <span className="text-primary">enterprise ERP software</span> with Oracle, Python and Playwright.
             </p>
-            
-            <div className="flex flex-wrap gap-4">
-              <Button 
-                size="lg" 
-                className="rounded-full text-base px-8 bg-primary hover:bg-primary/90 text-white shadow-[0_0_20px_rgba(59,130,246,0.5)] transition-all hover:scale-105"
-                onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
+            <p className="text-base md:text-lg text-muted-foreground mb-10 max-w-xl leading-relaxed">
+              I develop SQL/PL-SQL logic and Oracle APEX applications across HR, Fixed Asset, POS, Sales and Purchase modules,
+              and automate their testing, for international clients. I'm especially interested in AI and data-driven engineering.
+            </p>
+
+            <div className="flex flex-wrap gap-3">
+              <Button
+                size="lg"
+                className="rounded-lg px-6 bg-primary text-primary-foreground hover:bg-primary/90 font-semibold"
+                onClick={() => document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" })}
               >
-                View Projects
+                View Experience <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
-              <Button 
-                variant="outline" 
-                size="lg" 
-                className="rounded-full text-base px-8 border-white/10 hover:bg-white/5 hover:text-white"
-                asChild
-              >
+              <Button variant="outline" size="lg" className="rounded-lg px-6 border-white/15 bg-transparent hover:bg-white/5" asChild>
                 <a href="/resume.pdf" download="Sahil_Kumar_Resume.pdf">
-                  Download Resume
+                  <Download className="mr-2 w-4 h-4" /> Download Resume
                 </a>
               </Button>
             </div>
+
+            <div className="grid grid-cols-3 max-w-lg mt-14 border-t border-white/10 pt-8">
+              {stats.map((stat, i) => (
+                <div key={stat.label} className={i > 0 ? "pl-6 border-l border-white/10" : ""}>
+                  <p className="text-3xl font-extrabold font-heading text-foreground">{stat.value}</p>
+                  <p className="text-xs uppercase tracking-wider text-muted-foreground mt-1">{stat.label}</p>
+                </div>
+              ))}
+            </div>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative hidden md:block"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
           >
-            <div className="relative w-[500px] h-[500px] mx-auto">
-              <div className="absolute inset-0 bg-primary/20 rounded-full blur-[100px] animate-pulse" />
-              <img 
-                src={avatar} 
-                alt="Sahil Kumar" 
-                className="relative z-10 w-full h-full object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500"
-              />
-              
-              <motion.div 
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute top-20 right-0 p-4 glass-card rounded-2xl flex items-center gap-3"
-              >
-                <div className="p-2 bg-blue-500/20 rounded-lg text-blue-400">
-                  <Code2 size={24} />
+            <div className="glass-card rounded-2xl overflow-hidden shadow-2xl shadow-black/40">
+              <div className="flex items-center gap-2 px-5 py-3 border-b border-white/[0.06] bg-white/[0.02]">
+                <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                <span className="ml-3 text-xs font-mono text-muted-foreground">profile.json</span>
+              </div>
+              <div className="p-7 space-y-6">
+                <div className="flex items-center gap-4">
+                  <div className="h-14 w-14 rounded-xl bg-primary/15 ring-1 ring-primary/30 flex items-center justify-center font-heading font-extrabold text-xl text-primary">
+                    SK
+                  </div>
+                  <div>
+                    <p className="font-heading font-bold text-lg">Sahil Kumar</p>
+                    <p className="text-sm text-muted-foreground">Software Engineer</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-xs text-muted-foreground">Backend</p>
-                  <p className="font-bold text-sm">Spring Boot / .NET</p>
-                </div>
-              </motion.div>
 
-              <motion.div 
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="absolute bottom-20 left-0 p-4 glass-card rounded-2xl flex items-center gap-3"
-              >
-                <div className="p-2 bg-violet-500/20 rounded-lg text-violet-400">
-                  <Cpu size={24} />
-                </div>
+                <dl className="space-y-3 text-sm">
+                  <div className="flex items-start gap-3">
+                    <Briefcase className="w-4 h-4 text-primary mt-0.5" />
+                    <div>
+                      <dt className="sr-only">Company</dt>
+                      <dd>Eastern Software Solutions <span className="text-muted-foreground">· Feb 2026 – Present</span></dd>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <MapPin className="w-4 h-4 text-primary mt-0.5" />
+                    <div>
+                      <dt className="sr-only">Location</dt>
+                      <dd>Noida, India</dd>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <GraduationCap className="w-4 h-4 text-primary mt-0.5" />
+                    <div>
+                      <dt className="sr-only">Education</dt>
+                      <dd>B.Tech CSE <span className="text-muted-foreground">· ITS Engineering College</span></dd>
+                    </div>
+                  </div>
+                </dl>
+
                 <div>
-                  <p className="text-xs text-muted-foreground">AI / ML</p>
-                  <p className="font-bold text-sm">PyTorch / MLOps</p>
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground mb-3">Core focus</p>
+                  <div className="flex flex-wrap gap-2">
+                    {focus.map((f) => (
+                      <span key={f} className="text-xs px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.07] text-foreground/85">
+                        {f}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </motion.div>
+
+                <div className="flex items-center gap-2 pt-5 border-t border-white/[0.06]">
+                  {[
+                    { href: "https://github.com/sahilshrivastawa", icon: <Github className="w-4 h-4" />, label: "GitHub" },
+                    { href: "https://www.linkedin.com/in/sahilkumar-2dev0/", icon: <Linkedin className="w-4 h-4" />, label: "LinkedIn" },
+                    { href: "mailto:sahilshrivastav2329@gmail.com", icon: <Mail className="w-4 h-4" />, label: "Email" },
+                  ].map((l) => (
+                    <a
+                      key={l.label}
+                      href={l.href}
+                      target={l.href.startsWith("http") ? "_blank" : undefined}
+                      rel="noopener noreferrer"
+                      aria-label={l.label}
+                      className="p-2 rounded-lg border border-white/[0.08] text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
+                    >
+                      {l.icon}
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
           </motion.div>
         </div>
-      </div>
-      
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-muted-foreground">
-        <ArrowDown size={24} />
       </div>
     </section>
   );

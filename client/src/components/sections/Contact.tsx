@@ -35,10 +35,12 @@ export function Contact() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+    const subject = encodeURIComponent(`Portfolio enquiry from ${values.name}`);
+    const body = encodeURIComponent(`${values.message}\n\n— ${values.name} (${values.email})`);
+    window.location.href = `mailto:sahilshrivastav2329@gmail.com?subject=${subject}&body=${body}`;
     toast({
-      title: "Message Sent!",
-      description: "Thanks for reaching out, Sahil will get back to you soon.",
+      title: "Opening your email app",
+      description: "Your message is ready to send from your email client.",
     });
     form.reset();
   }
@@ -55,7 +57,7 @@ export function Contact() {
         >
           <h2 className="text-3xl md:text-5xl font-bold font-heading mb-4">Connect with <span className="text-gradient">Sahil</span></h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            Open to discussing full-stack, backend, and AI/ML opportunities.
+            Open to conversations about ERP development, test automation, and software engineering roles.
           </p>
         </motion.div>
 
@@ -90,20 +92,30 @@ export function Contact() {
                 </div>
               </div>
 
+              <div className="flex items-start gap-4">
+                <div className="p-3 rounded-lg bg-primary/10 text-primary">
+                  <MapPin size={24} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-foreground">Location</h4>
+                  <p className="text-muted-foreground">Noida, India</p>
+                </div>
+              </div>
+
               <div className="flex items-center gap-4 mt-8">
-                <a href="https://www.linkedin.com/in/sahilkumar-2dev0/" target="_blank" className="p-3 rounded-lg bg-white/5 hover:bg-primary/20 text-muted-foreground hover:text-primary transition-all">
+                <a href="https://www.linkedin.com/in/sahilkumar-2dev0/" target="_blank" rel="noopener noreferrer" className="p-3 rounded-lg bg-white/5 hover:bg-primary/20 text-muted-foreground hover:text-primary transition-all">
                   <Linkedin size={24} />
                 </a>
-                <a href="https://github.com/sahilshrivastawa" target="_blank" className="p-3 rounded-lg bg-white/5 hover:bg-primary/20 text-muted-foreground hover:text-primary transition-all">
+                <a href="https://github.com/sahilshrivastawa" target="_blank" rel="noopener noreferrer" className="p-3 rounded-lg bg-white/5 hover:bg-primary/20 text-muted-foreground hover:text-primary transition-all">
                   <Github size={24} />
                 </a>
               </div>
             </div>
 
             <div className="mt-12 p-6 rounded-2xl bg-gradient-to-br from-primary/20 to-violet-500/20 border border-white/5">
-              <h4 className="font-bold text-lg mb-2 text-foreground">Looking for a Software Dev?</h4>
+              <h4 className="font-bold text-lg mb-2 text-foreground">Want the full picture?</h4>
               <p className="text-sm text-muted-foreground mb-4">
-                I'm currently available for full-time positions and exciting projects.
+                Download my resume for details on my experience, projects and certifications.
               </p>
               <Button className="w-full bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/25" asChild>
                 <a href="/resume.pdf" download="Sahil_Kumar_Resume.pdf">

@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ExternalLink, Github, Rocket, Server, Brain, Shield, Cloud } from "lucide-react";
+import { Github, Rocket, Bot, LineChart, GraduationCap, Mic } from "lucide-react";
 
 import project1 from "@assets/generated_images/project_thumbnail_data_visualization.png";
 import project2 from "@assets/generated_images/project_thumbnail_code_editor.png";
@@ -9,44 +9,40 @@ import project3 from "@assets/generated_images/project_thumbnail_mobile_app.png"
 
 const projects = [
   {
-    title: "MyITS — Centralized Academic Platform",
-    description: "Designed scalable REST APIs for multi-user workflows with role-based access. Deployed cloud-ready backend services following SDLC practices.",
-    role: "Full Stack Developer",
-    impact: "Collaborated on multi-user workflow architecture and cloud-ready service deployment.",
-    tags: ["React", "Spring Boot", "MySQL", "MongoDB"],
-    image: project1,
-    links: { demo: "#", github: "#" },
-    icon: <Server className="w-5 h-5" />
+    title: "AI-Powered ERP Test Automation Platform",
+    description: "An AI-powered platform that automates repetitive ERP testing workflows using Python and Playwright with TypeScript, built on a reusable, configuration-driven test execution engine that manages test cases, JSON datasets and page locators across multiple ERP modules.",
+    role: "In Progress",
+    impact: "Integrating AI for automated test-case generation, test-data generation, locator suggestions and failure analysis.",
+    tags: ["Python", "TypeScript", "Playwright", "JSON", "PostgreSQL", "FastAPI"],
+    image: project2,
+    icon: <Bot className="w-5 h-5" />
   },
   {
-    title: "Secure File System",
-    description: "Application for secure file upload with JWT-based authentication and role-based access control (RBAC). Built with ASP.NET Core REST APIs.",
-    role: "Backend Lead",
-    impact: "Ensured secure file management and robust authorization using JWT and SQL Server.",
-    tags: ["C#", "ASP.NET Core", "SQL Server", "JWT"],
-    image: project2,
-    links: { demo: "#", github: "#" },
-    icon: <Shield className="w-5 h-5" />
+    title: "AI-Based Demand Forecasting & Smart Inventory Management",
+    description: "A machine learning application that forecasts product demand from historical sales data and identifies inventory trends, with data cleaning, preprocessing and exploratory analysis in Pandas and NumPy.",
+    role: "In Progress",
+    impact: "Predictive models that flag potential stock shortages and excess inventory for sales prediction and stock optimisation.",
+    tags: ["Python", "Pandas", "NumPy", "Scikit-learn", "SQL"],
+    image: project1,
+    icon: <LineChart className="w-5 h-5" />
+  },
+  {
+    title: "MyITS — Centralized Academic Platform",
+    description: "A cloud-based academic management system with secure login and multi-role access. Designed responsive dashboards and integrated REST APIs for real-time academic operations.",
+    role: "Full Stack",
+    impact: "Serves 500+ users with role-based access, attendance & grade tracking and a cloud-hosted backend.",
+    tags: ["React (Vite)", "Spring Boot", "MySQL", "REST APIs"],
+    image: project3,
+    icon: <GraduationCap className="w-5 h-5" />
   },
   {
     title: "NOVA — Next-Gen Virtual Assistant",
-    description: "Desktop voice assistant for real-time task automation and system monitoring using natural voice interaction and computer vision.",
-    role: "Python Developer",
-    impact: "Integrated OpenCV and Speech Recognition for smart command execution and system monitoring.",
-    tags: ["Python", "OpenCV", "PyAudio", "SpeechRecognition"],
-    image: project3,
-    links: { demo: "#", github: "#" },
-    icon: <Brain className="w-5 h-5" />
-  },
-  {
-    title: "MLOps End-to-End Pipeline",
-    description: "End-to-end ML pipeline covering data preprocessing, model training, tracking, deployment, and monitoring.",
-    role: "ML Engineer",
-    impact: "Implemented experiment tracking and monitoring using MLflow and Airflow.",
-    tags: ["Python", "Scikit-Learn", "Docker", "FastAPI", "MLflow", "Airflow"],
+    description: "A desktop voice assistant for real-time task automation and system monitoring, combining natural voice interaction with computer vision for smart command execution.",
+    role: "Python",
+    impact: "Voice control, face detection and automated system monitoring.",
+    tags: ["Python", "OpenCV", "PyAudio", "pyttsx3", "SpeechRecognition"],
     image: undefined,
-    links: { demo: "#", github: "#" },
-    icon: <Cloud className="w-5 h-5" />
+    icon: <Mic className="w-5 h-5" />
   }
 ];
 
@@ -61,9 +57,9 @@ export function Projects() {
           transition={{ duration: 0.6 }}
           className="text-center mb-24"
         >
-          <h2 className="text-4xl md:text-6xl font-bold font-heading mb-6">Project <span className="text-gradient">Experience</span></h2>
+          <h2 className="text-4xl md:text-6xl font-bold font-heading mb-6">Featured <span className="text-gradient">Projects</span></h2>
           <p className="text-muted-foreground text-lg max-w-3xl mx-auto leading-relaxed">
-            Hands-on experience building full-stack applications, secure systems, and AI/ML pipelines.
+            Projects in test automation, machine learning and full-stack development.
           </p>
         </motion.div>
 
@@ -103,7 +99,7 @@ export function Projects() {
                         {project.title}
                       </h3>
                     </div>
-                    <a href={project.links.github} className="p-1.5 text-muted-foreground hover:text-white transition-colors bg-white/5 rounded-lg border border-white/5 flex-shrink-0">
+                    <a href="https://github.com/sahilshrivastawa" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="p-1.5 text-muted-foreground hover:text-white transition-colors bg-white/5 rounded-lg border border-white/5 flex-shrink-0">
                       <Github size={16} />
                     </a>
                   </div>
@@ -114,7 +110,7 @@ export function Projects() {
 
                   <div className="bg-gradient-to-br from-primary/5 to-transparent rounded-xl p-4 mb-6 border border-primary/10 relative overflow-hidden">
                     <div className="flex items-center gap-2 text-[10px] font-bold text-primary mb-2 uppercase tracking-widest">
-                      <Rocket size={12} /> Achievement
+                      <Rocket size={12} /> Key Features
                     </div>
                     <p className="text-xs text-foreground font-medium leading-relaxed">
                       {project.impact}
